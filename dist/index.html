@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>Web Developer | Information Systems</title>
+  <meta name="description" content="Web development and information systems portfolio. Explore selected work, technical skills and project studies.">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/instrument-serif-latin-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/instrument-serif-latin-400-italic.woff2">
+  <link rel="stylesheet" href="style.css">
+  <script src="profile.js" defer></script>
+  <script src="assets/gsap.min.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+  <div class="loader" aria-hidden="true"><span class="mark"></span><span id="percent">0%</span></div>
+  <header>
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span><span class="fullname"></span></a>
+    <nav id="nav" aria-label="Main">
+      <a href="#home" aria-current="location">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#journey">Journey</a>
+    </nav>
+    <a class="talk pill" href="#contact">Let's talk</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
+  </header>
+  <main>
+    <section id="home" aria-label="Introduction">
+      <div class="scenery" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="label hero-label"><span class="role"></span><b>/</b><span class="field"></span></div>
+        <h1><span class="first"></span> <em class="last"></em></h1>
+        <div class="actions"><a class="pill filled" href="#work">Explore my work</a><a class="pill" href="#contact">Get in touch</a></div>
+      </div>
+      <div class="utilities">
+        <button id="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
+        <a class="scroll" href="#work"><span></span>Scroll to explore</a>
+        <div class="film" role="group" aria-label="Change background photo"><span id="count" aria-live="polite"></span></div>
+      </div>
+    </section>
+    <section id="work" class="section">
+      <div class="section-top reveal"><div><div class="label">Concept projects</div><h2>Selected <em>work</em></h2></div>
+        <div class="switch"><button aria-pressed="true" id="gallery">Gallery</button><button aria-pressed="false" id="list">List</button></div>
+      </div>
+      <div id="projects"></div>
+      <div class="pager" aria-label="Gallery navigation"><div class="track"><i></i></div><button id="prev">Previous</button><button id="next">Next</button></div>
+    </section>
+    <section id="about" class="section light">
+      <div class="prints"><img class="portrait" alt="" loading="lazy"><img class="landscape" alt="" loading="lazy"></div>
+      <div class="reveal">
+        <div class="label">About me</div><h2>Behind the <em>work</em></h2>
+        <p class="intro"></p><p class="interests"></p>
+        <a class="pill" id="resume" href="resume.html">View résumé</a>
+      </div>
+    </section>
+    <section id="skills" class="section">
+      <div class="reveal"><div class="label">Skills</div><h2>My <em>toolkit</em></h2><div id="tools"></div></div>
+      <div class="studio" aria-label="3D laptop with a project preview">
+        <div class="computer">
+          <div class="display"><div class="screen"></div></div>
+          <div class="base"><div class="keys"></div><div class="pad"></div></div>
+        </div>
+        <button id="cycle" class="pill">Change project</button>
+      </div>
+    </section>
+    <section id="journey" class="section">
+      <div class="reveal"><div class="label">Education & experience</div><h2>My <em>journey</em></h2></div>
+      <div class="timeline"></div>
+    </section>
+    <section id="contact" class="section">
+      <div class="reveal"><div class="label">Contact</div><h2>Let's make<br><em>something.</em></h2><div class="social"></div></div>
+      <form>
+        <label>Your name<input name="sender" autocomplete="name" maxlength="90" required></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" maxlength="180" required></label>
+        <label>Message<textarea name="message" rows="3" maxlength="1500" required></textarea></label>
+        <button type="submit" class="pill filled">Prepare email</button>
+        <p role="status" id="status"></p>
+      </form>
+    </section>
+  </main>
+  <footer><span>© <span class="fullname"></span></span><a href="#home">Back to top</a></footer>
+  <dialog aria-labelledby="title"><div class="case-body">
+    <button class="close pill">Close</button>
+    <div class="cover"></div>
+    <article><div class="label">Concept project</div><h2 id="title"></h2><div id="details"></div><div class="case-links"></div><button id="another" class="pill">Next project</button></article>
+  </div></dialog>
+  <div class="cursor" aria-hidden="true">View</div>
+</body>
+</html>

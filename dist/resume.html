@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Résumé</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{background:white;color:#111;max-width:840px;margin:auto;padding:5%;color-scheme:light}
+    header{position:static;padding:0;height:auto;margin-bottom:48px}
+    button.pill{background:#111;color:white}
+    h1{font-size:clamp(3.5rem,10vw,7rem);margin:0 0 24px}
+    h2{font:600 1.1rem DM,sans-serif;margin:24px 0 10px;border-bottom:1px solid #aaa;padding-bottom:5px}
+    p{font-size:1rem;max-width:none;margin:5px 0}
+    @media print{header{display:none}body{padding:0}p{font-size:11pt}h1{font-size:46pt}}
+  </style>
+</head>
+<body>
+  <header><a href="./index.html#about">Portfolio</a><button class="pill" onclick="window.print()">Print / Save PDF</button></header>
+  <main></main>
+  <script src="profile.js"></script>
+  <script>
+    function add(tag, text) {
+      const element = document.createElement(tag)
+      element.textContent = text
+      document.querySelector('main').append(element)
+    }
+    add('h1',profile.firstName+' '+profile.lastName)
+    add('p',[profile.role,profile.email].filter(Boolean).join(' · '))
+    add('h2','Profile')
+    add('p',profile.intro)
+    add('h2','Education')
+    add('p',profile.field)
+    add('h2','Skills')
+    profile.skills.forEach(([name,skills]) => add('p',name + ' — ' + skills))
+    add('h2','Concept projects')
+    for (const item of profile.projects) {
+      add('strong',item.name+' · '+item.tools)
+      add('p',item.brief)
+    }
+  </script>
+</body>
+</html>

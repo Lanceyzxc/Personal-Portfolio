@@ -45,10 +45,29 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
 .scenery img {
   position:absolute;
   inset:0;
+  opacity:0;
   height:100%;
   object-fit:cover;
   object-position:73% center;
   pointer-events:none
+}
+.scenery img.current { opacity:1 }
+@keyframes cover-zoom {
+  from { transform:scale(1) }
+  to { transform:scale(1.035) }
+}
+@media(prefers-reduced-motion:no-preference) {
+  /* Blend the two photographs at full brightness throughout the dissolve. */
+  .scenery { isolation:isolate }
+  .scenery img {
+    mix-blend-mode:plus-lighter;
+    transition:opacity var(--fade-time) ease-in-out
+  }
+  .scenery img:is(.current,.previous) {
+    animation:cover-zoom var(--zoom-time) linear forwards;
+    animation-play-state:paused
+  }
+  .scenery.playing img:is(.current,.previous) { animation-play-state:running }
 }
 .scenery img:first-child { object-position:88% 30% }
 #home:after {
@@ -122,6 +141,31 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
 .more:hover:after { transform:scaleX(.55) }
 .caption-row { position:absolute; bottom:4.5%; height:clamp(44px,4.2vw,70px) }
 .caption-row { display:flex; right:var(--edge); align-items:center; gap:22px }
+.slideshow-toggle {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  margin-right:-14px;
+  border-radius:50%;
+  color:var(--paper)
+}
+.slideshow-toggle:hover { background:#ffffff1f }
+.slideshow-toggle:before {
+  content:'';
+  width:5px;
+  height:13px;
+  border-inline:2px solid currentColor
+}
+.slideshow-toggle.paused:before {
+  width:0;
+  height:0;
+  margin-left:3px;
+  border:7px solid transparent;
+  border-left:11px solid currentColor;
+  border-right:0
+}
+.slideshow-toggle[hidden] { display:none }
 .frame-count { white-space:pre; font-size:.84rem; font-variant-numeric:tabular-nums; letter-spacing:.03em }
 .film { gap:8px; perspective:700px }
 .film button {
@@ -185,6 +229,7 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
   .actions { gap:16px }
 }
 @media(prefers-reduced-motion:reduce) {
+  .slideshow-toggle { display:none }
   .scenery,.hero-copy,.film button:hover { transform:none!important }
   #home h1:hover .surname { translate:none }
 }

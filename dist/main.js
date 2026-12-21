@@ -69,39 +69,49 @@ addEventListener('scroll', updateScroll, {passive:true})
 addEventListener('resize', updateScroll)
 updateScroll()
 
-// The outgoing photograph stays visible beneath the next reveal.
-let currentFrame = 0
+const scenery = $('.scenery')
+const slideshowToggle = $('.slideshow-toggle')
+const slideDelay = 6000
+const fadeTime = 1400
 const shots = []
 const thumbs = []
-function showFrame(index) {
-  const previous = shots[currentFrame]
-  const forward = index > currentFrame
+let currentFrame = -1
+let slideTimer
+let paused = false
+let heroVisible = false
+scenery.style.setProperty('--zoom-time', (slideDelay + fadeTime) + 'ms')
+
+function scheduleSlide() {
+  clearTimeout(slideTimer)
+  const playing = shots.length > 1 && heroVisible && !document.hidden &&
+    !paused && !reduced.matches && !document.body.classList.contains('open') && !$('dialog[open]')
+  scenery.classList.toggle('playing', playing)
+  if (playing) {
+    slideTimer = setTimeout(() => showFrame((currentFrame + 1) % shots.length, true), slideDelay)
+  }
+}
+
+function showFrame(index, automatic = false) {
+  if (index === currentFrame) return scheduleSlide()
+  const previous = currentFrame
   currentFrame = index
-  const selected = shots[index]
-  if (animate()) gsap.killTweensOf(shots)
-  shots.forEach(shot => {
-    shot.style.zIndex = shot === selected ? 1 : 0
-    shot.style.opacity = shot === selected ? 1 : 0
-    shot.style.clipPath = 'none'
+  scenery.style.setProperty('--fade-time', (automatic ? fadeTime : 800) + 'ms')
+  shots.forEach((shot, i) => {
+    // Keep the outgoing zoom running until the photograph is transparent.
+    shot.classList.toggle('previous', i === previous)
+    shot.classList.toggle('current', i === index)
+    thumbs[i].setAttribute('aria-pressed', String(i === index))
   })
   $('.frame-count').textContent = String(index+1).padStart(2,'0') + '   /   ' + String(shots.length).padStart(2,'0')
-  if (animate() && previous !== selected) {
-    previous.style.opacity = 1
-    const start = forward ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)'
-    gsap.fromTo(selected, {clipPath:start}, {
-      clipPath:'inset(0% 0% 0% 0%)', duration:.83, ease:'power3.inOut',
-      onComplete:() => {
-        previous.style.opacity = 0
-        selected.style.clipPath = 'none'
-      }
-    })
-  }
-  thumbs.forEach((el,i) => el.setAttribute('aria-pressed',String(index === i)))
+  scheduleSlide()
 }
 profile.frames.forEach(([src, alt], index) => {
   const shot = photo(src)
   if (!index) shot.fetchPriority = 'high'
-  $('.scenery').append(shot)
+  shot.ontransitionend = event => {
+    if (event.propertyName === 'opacity') shot.classList.remove('previous')
+  }
+  scenery.append(shot)
   shots.push(shot)
   const thumb = make('button')
   thumb.setAttribute('aria-label',alt)
@@ -110,6 +120,22 @@ profile.frames.forEach(([src, alt], index) => {
   $('.film').append(thumb)
   thumbs.push(thumb)
 })
+slideshowToggle.hidden = shots.length < 2
+slideshowToggle.onclick = () => {
+  paused = !paused
+  slideshowToggle.classList.toggle('paused', paused)
+  slideshowToggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow')
+  scheduleSlide()
+}
+new IntersectionObserver(([entry]) => {
+  heroVisible = entry.isIntersecting
+  scheduleSlide()
+}).observe($('#home'))
+const coverObserver = new MutationObserver(scheduleSlide)
+coverObserver.observe(document.body, {attributeFilter:['class']})
+$$('dialog').forEach(dialog => coverObserver.observe(dialog, {attributeFilter:['open']}))
+document.addEventListener('visibilitychange', scheduleSlide)
+reduced.addEventListener('change', scheduleSlide)
 showFrame(0)
 let touchStart
 $('#home').addEventListener('touchstart', event => {touchStart = event.touches[0]}, {passive:true})

@@ -32,7 +32,6 @@ function setupCover() {
     gsap.from('.eyebrow,.given,.surname,.actions,.caption-row',{
       y:22,opacity:0,stagger:.08,duration:.8,ease:'power3.out',clearProps:'transform,opacity'
     })
-    gsap.from(scene,{scale:1.06,duration:1.75,ease:'power2.out',clearProps:'scale'})
   }
   const copy = $('.hero-copy')
   $('#home').onpointermove = event => {

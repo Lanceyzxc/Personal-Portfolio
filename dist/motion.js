@@ -1,4 +1,4 @@
-// The hero and the lab render only while visible.
+// Render the lab only while it is visible.
 function frameLoop(element, render) {
   let visible = false
   let frame = 0
@@ -19,107 +19,6 @@ function frameLoop(element, render) {
   reduced.addEventListener('change', invalidate)
   new ResizeObserver(invalidate).observe(element)
   return invalidate
-}
-
-function paintSky() {
-  const canvas = $('#orbits')
-  const context = canvas.getContext('2d')
-  const dust = Array.from({length:85}, () => ({
-    x:Math.random(), y:Math.random(), phase:Math.random()*Math.PI*2, size:.45+Math.random()*1.1
-  }))
-  let t = 0
-  let targetX = 0, targetY = 0, x = 0, y = 0
-  $('#home').addEventListener('pointermove', event => {
-    if (!finePointer.matches) return
-    targetX = event.clientX/innerWidth - .5
-    targetY = event.clientY/innerHeight - .5
-  })
-  function glint(px,py,size) {
-    context.save()
-    context.translate(px,py)
-    context.beginPath()
-    context.moveTo(0,-size)
-    for (let i=0; i<4; i++) {
-      context.quadraticCurveTo(0,0,size*.72,0)
-      context.rotate(Math.PI/2)
-    }
-    context.fillStyle = '#f5ffc4'
-    context.shadowColor = '#d4ff55'
-    context.shadowBlur = 12
-    context.fill()
-    context.restore()
-  }
-  function planet(px,py,radius) {
-    const silver = context.createLinearGradient(px,py-radius,px+radius*.25,py+radius)
-    for (const [at,tint] of [[0,'#363638'],[.19,'#fff'],[.41,'#959595'],[.46,'#121212'],[.65,'#252525'],[.88,'#c6ec71'],[1,'#171717']]) {
-      silver.addColorStop(at,tint)
-    }
-    context.fillStyle = silver
-    context.beginPath()
-    context.arc(px,py,radius,0,Math.PI*2)
-    context.fill()
-  }
-  frameLoop(canvas, dt => {
-    const w = canvas.clientWidth, h = canvas.clientHeight
-    const dpr = Math.min(1.75,devicePixelRatio)
-    if (canvas.width !== Math.round(w*dpr) || canvas.height !== Math.round(h*dpr)) {
-      canvas.width = Math.round(w*dpr)
-      canvas.height = Math.round(h*dpr)
-    }
-    context.setTransform(dpr,0,0,dpr,0,0)
-    context.clearRect(0,0,w,h)
-    if (!reduced.matches) {
-      t += dt
-      x += (targetX-x)*.045
-      y += (targetY-y)*.045
-    }
-    for (const star of dust) {
-      context.globalAlpha = .3+.25*Math.sin(star.phase+t*.85)
-      context.fillStyle = star.size > 1.38 ? '#e4ff89' : '#fff'
-      context.fillRect(star.x*w+x*star.size*19,(star.y*h-t*star.size*4%h+h)%h,star.size,star.size)
-    }
-    context.globalAlpha = 1
-    const compact = w <= 650
-    const radius = compact ? Math.min(w*.51,h*.256) : Math.min(w*.28,h*.51)
-    const cx = w*(compact ? .565 : .763)+x*20
-    const cy = h*(compact ? .385 : .512)+y*16
-    context.save()
-    context.translate(cx,cy)
-    context.rotate((compact ? -.19 : -.36)+Math.sin(t*.4)*.035+y*.13)
-    // Fade the back arc behind the silhouette to keep the portrait legible.
-    const fade = context.createLinearGradient(-radius,0,radius,0)
-    fade.addColorStop(0,'#dbff76e8')
-    fade.addColorStop(.2,'#dbff7600')
-    fade.addColorStop(.84,'#dbff7600')
-    fade.addColorStop(1,'#dbff76d9')
-    const depth = radius*(.30+.045*Math.sin(t*.46))
-    context.lineWidth = 1
-    context.strokeStyle = fade
-    context.beginPath()
-    context.ellipse(0,0,radius,depth,0,Math.PI,Math.PI*2)
-    context.stroke()
-    context.strokeStyle = '#dbff76dc'
-    context.beginPath()
-    context.ellipse(0,0,radius,depth,0,0,Math.PI)
-    context.stroke()
-    const phase = (t*.34+2.28)%(2*Math.PI)
-    if (phase < Math.PI || Math.abs(Math.cos(phase)) > .84) {
-      glint(radius*Math.cos(phase),depth*Math.sin(phase),radius*.061)
-    }
-    const theta = (compact ? 2.62 : 2.87)+.17*Math.sin(t*.57)
-    planet(radius*Math.cos(theta),depth*Math.sin(theta),radius*.043)
-    context.restore()
-    glint(w*(compact ? .21 : .53)+x*28,h*.215+y*26,9+Math.sin(t*2)*3)
-    return !reduced.matches
-  })
-}
-paintSky()
-
-const strip = $('.ribbon div')
-for (let i=0; i<6; i++) {
-  const phrase = make('span','','Web development')
-  phrase.append(make('em','','Information systems'))
-  strip.append(phrase)
 }
 
 function setupDiary() {

@@ -27,8 +27,8 @@ function addLinks(parent, links) {
 document.title = nameText + ' — ' + profile.role
 for (const key of ['role','field','intro','interests']) $('.'+key).textContent = profile[key]
 $$('.fullname').forEach(el => el.textContent = nameText)
-$('.first').textContent = profile.firstName
-$('.last').textContent = profile.lastName
+$('.brand').textContent = profile.firstName.charAt(0) + profile.lastName.charAt(0)
+$('.brand').setAttribute('aria-label', nameText + ' home')
 $('.portrait').src = profile.frames[0][0]
 $('.landscape').src = profile.frames.at(-1)[0]
 if (profile.resume) {
@@ -36,18 +36,13 @@ if (profile.resume) {
   $('#resume').textContent = 'Download résumé'
   $('#resume').download = ''
 }
-for (const mark of $$('.mark')) {
-  for (let i = 0; i < 9; i++) {
-    const spoke = make('i')
-    spoke.style.setProperty('--a', i * 20 + 'deg')
-    mark.append(spoke)
-  }
-}
 const menu = $('.menu')
 function setMenu(open) {
   document.body.classList.toggle('open', open)
   menu.setAttribute('aria-expanded', String(open))
-  $('nav').inert = !open && matchMedia('(max-width:850px)').matches
+  $('nav').inert = !open
+  $('main').inert = $('footer').inert = open
+  $('.quick-links').inert = open
   if (open) $('nav a').focus({preventScroll:true})
 }
 menu.onclick = () => setMenu(!document.body.classList.contains('open'))
@@ -58,22 +53,20 @@ document.addEventListener('keydown', event => {
     menu.focus()
   }
 })
-matchMedia('(max-width:850px)').onchange = () => setMenu(false)
 setMenu(false)
 const sections = $$('main > section')
 const navLinks = $$('header a:not(.brand)')
 function updateScroll() {
-  $('header').classList.toggle('scrolled', scrollY > 50)
+  $('header').classList.toggle('scrolled', scrollY > innerHeight * .22)
   const current = sections.filter(el => el.getBoundingClientRect().top <= innerHeight * .4).at(-1)
   for (const link of navLinks) {
     if (link.hash === '#' + current?.id) link.setAttribute('aria-current','location')
     else link.removeAttribute('aria-current')
   }
-  if (animate() && scrollY < innerHeight * 1.2) {
-    $('.scenery').style.translate = '0 ' + scrollY * .18 + 'px'
-  }
 }
+
 addEventListener('scroll', updateScroll, {passive:true})
+addEventListener('resize', updateScroll)
 updateScroll()
 
 // The three exposures share a camera position during each crossfade.
@@ -89,13 +82,11 @@ function showFrame(index) {
     gsap.set(shots, {opacity:0,scale:1})
     gsap.set(previous,{opacity:1})
     gsap.to(previous,{opacity:0,duration:.85})
-    gsap.fromTo(selected,{scale:1.13},{opacity:1,scale:1,duration:1.2,ease:'power3.out'})
+    gsap.fromTo(selected,{scale:1.035},{opacity:1,scale:1,duration:1.2,ease:'power3.out'})
   } else {
     shots.forEach((shot,i) => shot.style.opacity = i === index ? 1 : 0)
   }
   thumbs.forEach((el,i) => el.setAttribute('aria-pressed',String(index === i)))
-  const number = value => String(value).padStart(2,'0')
-  $('#count').replaceChildren(number(index+1), make('span','', '/  ' + number(shots.length)))
 }
 profile.frames.forEach(([src, alt], index) => {
   const shot = photo(src)
@@ -104,7 +95,7 @@ profile.frames.forEach(([src, alt], index) => {
   shots.push(shot)
   const thumb = make('button')
   thumb.setAttribute('aria-label',alt)
-  thumb.append(photo(src))
+  thumb.textContent = String(index + 1).padStart(2,'0')
   thumb.onclick = () => showFrame(index)
   $('.film').append(thumb)
   thumbs.push(thumb)
@@ -305,15 +296,8 @@ form.onsubmit = event => {
 }
 
 if (animate()) {
-  const progress = {value:0}
-  const intro = gsap.timeline()
-  intro.to(progress,{value:100,duration:.53,onUpdate:() => $('#percent').textContent = Math.round(progress.value) + '%'})
-    .to('.loader',{clipPath:'inset(0% 0% 100% 0%)',duration:.62,ease:'power4.inOut'})
-    .set('.loader',{display:'none'})
   if (scrollY < 30 && !location.hash) {
-    intro.from('.scenery',{scale:1.085,duration:1.75,ease:'power3.out'},.45)
-      .from('.hero-label, h1 span, h1 em, .actions',{opacity:0,y:45,stagger:.09,duration:.82,ease:'power3.out'},.69)
-      .from('.utilities',{opacity:0,duration:.8},1)
+    gsap.from('.hero-copy',{opacity:0,y:10,duration:.7,ease:'power2.out'})
   }
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -330,7 +314,6 @@ if (animate()) {
       if (!animate()) return
       const x = event.clientX/innerWidth - .5
       const y = event.clientY/innerHeight - .5
-      if (scrollY < innerHeight) gsap.to('.scenery',{x:x*20,y:y*14,duration:.85,overwrite:'auto'})
       const rect = $('.studio').getBoundingClientRect()
       if (rect.top < innerHeight && rect.bottom > 0) {
         gsap.to('.computer',{rotationY:-38+x*56,rotationX:-13-y*14,duration:.85,overwrite:'auto'})
@@ -345,4 +328,4 @@ if (animate()) {
       button.onpointerleave = () => gsap.to(button,{x:0,y:0,duration:.55,ease:'elastic.out(1,.55)',overwrite:true})
     }
   }
-} else $('.loader').remove()
+}

@@ -17,31 +17,31 @@
 </head>
 <body>
   <a class="skip" href="#work">Skip to projects</a>
-  <div class="loader" aria-hidden="true"><span class="mark"></span><span id="percent">0%</span></div>
   <header>
-    <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span><span class="fullname"></span></a>
-    <nav id="nav" aria-label="Main">
-      <a href="#work">Work</a><a href="#lab">Motion Lab</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#diary">Diary</a>
-    </nav>
-    <a class="talk pill" href="#contact">Let's talk</a>
+    <a class="brand" href="#home" aria-label="Home"></a>
+    <div class="quick-links">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
     <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
+    <nav id="nav" aria-label="All sections" inert>
+      <a href="#work">Work</a><a href="#lab">Motion Lab</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#diary">Visual Diary</a><a href="#contact">Contact</a>
+    </nav>
   </header>
   <main>
     <section id="home" aria-label="Introduction">
       <div class="scenery" aria-hidden="true"></div>
-      <canvas id="orbits" aria-hidden="true"></canvas>
       <div class="hero-copy">
-        <div class="label hero-label"><span class="role"></span><b>/</b><span class="field"></span></div>
-        <h1><span class="first"></span> <em class="last"></em></h1>
-        <div class="actions"><a class="pill filled" href="#work">Explore my work</a><a class="pill lab-link" href="#lab"><i aria-hidden="true"></i>Motion Lab</a></div>
+        <h1 class="fullname"></h1>
+        <p class="hero-label"><span class="role"></span><span class="field"></span></p>
+        <a class="view-work" href="#work">View work</a>
       </div>
       <div class="utilities">
         <button id="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
-        <a class="scroll" href="#work"><span></span>Scroll to explore</a>
-        <div class="film" role="group" aria-label="Change background photo"><span id="count" aria-live="polite"></span></div>
+        <div class="film" role="group" aria-label="Change background photo"></div>
       </div>
     </section>
-    <div class="ribbon" aria-hidden="true"><div></div></div>
     <section id="work" class="section">
       <div class="section-top reveal"><div><div class="label">Concept projects</div><h2>Selected <em>work</em></h2></div>
         <div class="switch"><button aria-pressed="true" id="gallery">Gallery</button><button aria-pressed="false" id="list">List</button></div>

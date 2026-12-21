@@ -1,21 +1,4 @@
 /* Motion and gallery treatments */
-nav { gap:clamp(18px,2.45vw,52px); white-space:nowrap }
-#orbits { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:-1 }
-#home:after { z-index:-2 }
-.lab-link { background:#08080847 }
-.lab-link i { width:19px; height:19px; border-radius:50%; display:grid; place-items:center; border:1px solid currentColor; transform:rotate(-34deg) }
-.lab-link i:before { content:''; width:25px; height:6px; border-radius:50%; border:1px solid var(--acid); position:absolute; animation:nutation 4s ease-in-out infinite alternate }
-.lab-link:hover i:before { border-color:#222 }
-@keyframes nutation { to { transform:rotate(75deg) } }
-h1 em { text-shadow:0 4px 34px #0004 }
-h1 em:after { box-shadow:0 0 30px #ceff5340 }
-.ribbon { overflow:hidden; padding:12px 0; color:#171914; background:var(--acid) }
-.ribbon div, .ribbon span { display:flex; width:max-content; align-items:center }
-.ribbon div { animation:marquee 30s linear infinite }
-.ribbon span { font:400 clamp(1.7rem,3vw,4rem)/1.05 Instrument,serif; letter-spacing:-.02em }
-.ribbon em { display:inline-flex; align-items:center }
-.ribbon em:before,.ribbon em:after { content:'✳'; margin:0 2.5vw; font:normal .64em DM,sans-serif }
-@keyframes marquee { to { transform:translateX(-50%) } }
 .project { transform-style:preserve-3d }
 .art { transform-style:preserve-3d; transition:transform .26s ease-out; transform:perspective(960px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) }
 .art:after { content:''; position:absolute; inset:0; background:linear-gradient(115deg,transparent 31%,#ffffff2b 50%,transparent 69%); transform:translateX(-110%); pointer-events:none }
@@ -99,13 +82,9 @@ h1 em:after { box-shadow:0 0 30px #ceff5340 }
 #contact h2 em { display:inline-block; transition:color .4s }
 #contact h2:hover em { color:var(--acid) }
 @media(max-width:1050px) {
-  nav { gap:16px }
-  nav a { font-size:.87rem }
   #lab { padding-inline:6% 2% }
 }
 @media(max-width:850px) {
-  nav { gap:0; padding:70px 0 25px; overflow:auto; justify-content:safe center }
-  nav a { font:clamp(2rem,6.5svh,5rem)/1 Instrument,serif; padding:clamp(4px,1.2svh,12px) 0 }
   .carousel { --frame:clamp(220px,46vw,350px); perspective:935px }
   #lab { grid-template-columns:1fr; text-align:center; padding-inline:var(--edge); background:radial-gradient(ellipse 85% 54% at 50% 65%,#31362b,#0c0d0b) }
   #lab .label,.forms { justify-content:center }
@@ -117,21 +96,12 @@ h1 em:after { box-shadow:0 0 30px #ceff5340 }
   .forms { margin-top:16px }
 }
 @media(max-width:650px) {
-  .ribbon span { font-size:1.6rem }
-  .ribbon em:before,.ribbon em:after { margin:0 20px }
   .carousel { --frame:61vw; perspective:760px }
   .diary-controls { gap:5px }
   .diary-controls strong { font-size:clamp(1.35rem,6.25vw,2rem) }
   .diary-controls button { font-size:.87rem; min-width:46px }
   .diary-controls small { font-size:.73rem }
   #study { min-height:4.8em; padding:0 10px }
-  .lab-link { gap:8px }
-  .lab-link i { width:15px; height:15px }
-  .lab-link i:before { width:20px }
-  .actions .pill { padding-inline:clamp(12px,4vw,20px) }
-}
-@media(max-width:360px) {
-  .actions .pill { font-size:.8rem; padding-inline:13px }
 }
 @media(prefers-reduced-motion:reduce) {
   .project:hover img,.slide:hover img,.project:hover .art { transform:none }

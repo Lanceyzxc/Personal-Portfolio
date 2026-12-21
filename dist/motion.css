@@ -29,7 +29,7 @@
   grid-template-columns:41% 59%;
   align-items:center;
   isolation:isolate;
-  background:radial-gradient(ellipse 48% 75% at 70% 49%,#33382c,#151714 54%,#0a0b0a);
+  background:radial-gradient(ellipse 48% 75% at 70% 49%,#363636,#181818 54%,#0b0b0b);
   border-top:1px solid var(--line);
   padding-block:clamp(60px,6vw,120px)
 }
@@ -44,7 +44,7 @@
 }
 #lab h2 { font-size:clamp(5rem,9.4vw,11rem); line-height:.86; margin:34px 0 }
 #lab h2 em { display:block; color:var(--accent) }
-#study { max-width:30ch; color:#d0d2cb; min-height:4.8em }
+#study { max-width:30ch; color:#d1d1d1; min-height:4.8em }
 .forms,.lab-controls,.diary-controls { display:flex; align-items:center; gap:10px }
 .forms { margin-top:26px }
 .forms button { border:1px solid #ffffff50; border-radius:40px; font-size:.94rem; padding:11px clamp(14px,1.6vw,26px) }
@@ -52,12 +52,12 @@
 .stage { min-width:0; position:relative }
 #sculpture { display:block; width:100%; aspect-ratio:1; cursor:grab; touch-action:pan-y; user-select:none; -webkit-tap-highlight-color:transparent }
 #sculpture:active,.carousel.dragging,.carousel.dragging button { cursor:grabbing }
-.lab-controls { width:100%; justify-content:center; gap:26px; color:#c2c6b9; font-size:.9rem }
+.lab-controls { width:100%; justify-content:center; gap:26px; color:#c3c3c3; font-size:.9rem }
 .lab-controls button { color:var(--paper); border-bottom:1px solid #fff6; padding:6px 0 }
 .lab-controls button:hover { color:var(--accent) }
 .prints { perspective:1100px }
 .prints img { box-shadow:0 24px 55px #15160f28 }
-#diary { background:#ecece6; color:#141414; padding:clamp(72px,7vw,135px) 0; isolation:isolate }
+#diary { background:#eee; color:#141414; padding:clamp(72px,7vw,135px) 0; isolation:isolate }
 .diary-heading { text-align:center }
 .diary-heading .label { justify-content:center }
 .diary-heading .label:before { display:none }
@@ -104,7 +104,7 @@
 }
 @media(max-width:850px) {
   .carousel { --frame:clamp(220px,46vw,350px); perspective:935px }
-  #lab { grid-template-columns:1fr; text-align:center; padding-inline:var(--edge); background:radial-gradient(ellipse 85% 54% at 50% 65%,#31362b,#0c0d0b) }
+  #lab { grid-template-columns:1fr; text-align:center; padding-inline:var(--edge); background:radial-gradient(ellipse 85% 54% at 50% 65%,#343434,#0c0c0c) }
   #lab .label,.forms { justify-content:center }
   #lab .label:before { display:none }
   #lab h2 { font-size:clamp(4.2rem,17vw,7.5rem); margin:20px 0 24px }

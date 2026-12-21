@@ -86,9 +86,6 @@ function showFrame(index) {
   })
   $('.frame-count').textContent = String(index+1).padStart(2,'0') + '   /   ' + String(shots.length).padStart(2,'0')
   if (animate() && previous !== selected) {
-    gsap.fromTo('.stamp',{rotation:-55},{rotation:0,duration:.85,ease:'power3.out'})
-  }
-  if (animate() && previous !== selected) {
     previous.style.opacity = 1
     const start = forward ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)'
     gsap.fromTo(selected, {clipPath:start}, {
@@ -114,10 +111,9 @@ profile.frames.forEach(([src, alt], index) => {
   thumbs.push(thumb)
 })
 showFrame(0)
-$('.scenery').onclick = () => showFrame((currentFrame+1)%shots.length)
 let touchStart
-$('.folio').addEventListener('touchstart', event => {touchStart = event.touches[0]}, {passive:true})
-$('.folio').addEventListener('touchend', event => {
+$('#home').addEventListener('touchstart', event => {touchStart = event.touches[0]}, {passive:true})
+$('#home').addEventListener('touchend', event => {
   if (!touchStart) return
   const dx = touchStart.clientX - event.changedTouches[0].clientX
   const dy = touchStart.clientY - event.changedTouches[0].clientY

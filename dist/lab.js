@@ -27,7 +27,7 @@
   const spin = $('#spin')
   const options = $$('.forms button')
 
-  // Reflections from a virtual studio with strip lights and a warm horizon.
+  // Reflections from a virtual studio with strip lights and a silver horizon.
   function createStudio(gl) {
     const renderer = new THREE.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true})
     const scene = new THREE.Scene()
@@ -56,7 +56,7 @@
           vec3 r = reflect(view,n);
           float rim = pow(1. - max(dot(-view,n),0.),3.);
           float horizon = r.y + .28*r.x + .11*sin(4.*r.z);
-          vec3 copper = vec3(1.,.42,.16);
+          vec3 silver = vec3(.93,.95,1.);
           vec3 light = vec3(.038,.042,.045);
           light += vec3(.49,.515,.54)*smoothstep(.025,.68,horizon);
           light += vec3(.86,.88,.92)*strip(horizon-.4,.065,.17);
@@ -64,8 +64,8 @@
           light += vec3(.72,.74,.77)*strip(horizon+.64,.01,.06);
           light *= 1. - .9*strip(r.x-.26*r.z+.5,.07,.17)*smoothstep(0.,.65,r.y);
           light += vec3(1.)*strip(r.x+.86,.015,.08)*smoothstep(-.45,.26,r.z);
-          light += copper*strip(horizon+.21,.025,.12)*smoothstep(-.55,.84,r.x);
-          light += copper*strip(r.x-.82,.03,.12)*smoothstep(-.25,.64,-r.z);
+          light += silver*strip(horizon+.21,.025,.12)*smoothstep(-.55,.84,r.x);
+          light += silver*strip(r.x-.82,.03,.12)*smoothstep(-.25,.64,-r.z);
           light += rim*vec3(.78,.81,.84);
           gl_FragColor = vec4(light,1.);
         }
@@ -108,7 +108,7 @@
           normal.fromBufferAttribute(normals,i).applyMatrix4(matrix)
           const f = size*1.41/(5.4-point.z)
           const light = Math.min(39,Math.floor(39*Math.abs(normal.x*.42+normal.y*.7+normal.z*.5)))
-          ctx.fillStyle = normal.y < -.64 && normal.x>.05 ? '#ff9b68' : palette[light]
+          ctx.fillStyle = normal.y < -.64 && normal.x>.05 ? '#f0f0f0' : palette[light]
           ctx.globalAlpha = Math.min(1,.48+.25*point.z+.12*normal.z)
           const diameter = Math.max(1,size*(.003+.0014*point.z))
           ctx.fillRect(size*.5+point.x*f,size*.5-point.y*f,diameter,diameter)

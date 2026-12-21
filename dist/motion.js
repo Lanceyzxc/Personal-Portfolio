@@ -27,31 +27,25 @@ function setupCover() {
   const first = make('span','given',profile.firstName)
   const last = make('em','surname',profile.lastName)
   title.append(first,' ',last)
-  const stack = $('.stack')
-  const stamp = $('.stamp')
-  for (let i=0; i<6; i++) {
-    const spoke = make('i')
-    spoke.style.rotate = i*30+'deg'
-    stamp.append(spoke)
-  }
+  const scene = $('.scenery')
   if (animate() && scrollY < 30 && (!location.hash || location.hash === '#home')) {
-    gsap.from('.eyebrow,.given,.surname,.actions',{
-      y:26,opacity:0,stagger:.08,duration:.74,ease:'power3.out',clearProps:'transform,opacity'
+    gsap.from('.eyebrow,.given,.surname,.actions,.caption-row',{
+      y:22,opacity:0,stagger:.08,duration:.8,ease:'power3.out',clearProps:'transform,opacity'
     })
-    gsap.from('.folio',{x:30,opacity:0,rotation:5,duration:1,ease:'power3.out',clearProps:'transform,opacity'})
+    gsap.from(scene,{scale:1.06,duration:1.75,ease:'power2.out',clearProps:'scale'})
   }
-  stack.onpointermove = event => {
-    if (!finePointer.matches || !animate()) return
-    const bounds = stack.getBoundingClientRect()
-    const x = (event.clientX-bounds.left)/bounds.width-.5
-    const y = (event.clientY-bounds.top)/bounds.height-.5
-    gsap.to(stack,{rotationY:x*19,rotationX:-y*16,duration:.55,overwrite:true})
-    gsap.to(stamp,{rotation:x*75,duration:.55,overwrite:true})
+  const copy = $('.hero-copy')
+  $('#home').onpointermove = event => {
+    if (!finePointer.matches || !animate() || event.pointerType === 'touch') return
+    const x = event.clientX/innerWidth-.5
+    const y = event.clientY/innerHeight-.5
+    gsap.to(scene,{xPercent:-x*1.8,yPercent:-y*1.8,duration:.9,overwrite:'auto'})
+    gsap.to(copy,{x:x*14,y:y*8,rotationY:x*5,transformPerspective:1100,duration:.8,overwrite:true})
   }
-  stack.onpointerleave = () => {
+  $('#home').onpointerleave = () => {
     if (!animate()) return
-    gsap.to(stack,{rotationX:0,rotationY:0,duration:1.1,ease:'elastic.out(1,.6)',overwrite:true})
-    gsap.to(stamp,{rotation:0,duration:.8,overwrite:true})
+    gsap.to(scene,{xPercent:0,yPercent:0,duration:1,overwrite:'auto'})
+    gsap.to(copy,{x:0,y:0,rotationY:0,duration:.9,overwrite:true})
   }
 }
 setupCover()
@@ -61,6 +55,12 @@ function setupDiary() {
   let selected = 0
   const carousel = $('.carousel')
   const viewer = $('#photo-viewer')
+  let showingCover = false
+  $('.scenery').onclick = () => {
+    showingCover = true
+    displayPhoto()
+    viewer.showModal()
+  }
   const slides = items.map((item,index) => {
     const slide = make('button','slide')
     const image = photo(item.image, item.alt)
@@ -78,7 +78,8 @@ function setupDiary() {
     return slide
   })
   function displayPhoto() {
-    const item = items[selected]
+    const [src, description] = profile.frames[currentFrame]
+    const item = showingCover ? {image:src,alt:description,title:description} : items[selected]
     $('#photo-viewer img').src = item.image
     $('#photo-viewer img').alt = item.alt
     $('#photo-caption').textContent = item.title
@@ -134,17 +135,27 @@ function setupDiary() {
   carousel.onpointerleave = event => {
     if (!carousel.hasPointerCapture(event.pointerId)) release(event)
   }
+  function advance(step) {
+    if (showingCover) {
+      showFrame((currentFrame+step+shots.length)%shots.length)
+      displayPhoto()
+    } else select(selected+step)
+  }
   for (const el of [viewer,carousel]) el.onkeydown = event => {
     suppressClick = false
     if (!['ArrowLeft','ArrowRight'].includes(event.key)) return
     event.preventDefault()
-    select(selected+(event.key === 'ArrowRight' ? 1 : -1))
+    advance(event.key === 'ArrowRight' ? 1 : -1)
     if (!viewer.open) slides[selected].focus({preventScroll:true})
   }
-  $$('.back-photo').forEach(btn => btn.onclick = () => select(selected-1))
-  $$('.next-photo').forEach(btn => btn.onclick = () => select(selected+1))
+  $$('.back-photo').forEach(btn => btn.onclick = () => advance(-1))
+  $$('.next-photo').forEach(btn => btn.onclick = () => advance(1))
   $('.dismiss').onclick = () => viewer.close()
-  viewer.onclose = () => slides[selected].focus({preventScroll:true})
+  viewer.onclose = () => {
+    const active = showingCover ? $('.scenery') : slides[selected]
+    showingCover = false
+    active.focus({preventScroll:true})
+  }
   new ResizeObserver(() => arrange()).observe(carousel)
   select(0)
 }

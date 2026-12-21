@@ -168,7 +168,7 @@ $('#sound').onclick = async () => {
 }
 
 const gallery = $('#projects')
-const modal = $('dialog')
+const modal = $('#project-modal')
 const cursor = $('.cursor')
 function artwork(parent, project) {
   parent.className = parent.className.split(' ')[0] + ' ' + project.id

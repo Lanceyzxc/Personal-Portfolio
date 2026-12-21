@@ -9,9 +9,11 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/instrument-serif-latin-400-normal.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/instrument-serif-latin-400-italic.woff2">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
   <script src="profile.js" defer></script>
   <script src="assets/gsap.min.js" defer></script>
   <script src="main.js" defer></script>
+  <script src="motion.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to projects</a>
@@ -19,7 +21,7 @@
   <header>
     <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span><span class="fullname"></span></a>
     <nav id="nav" aria-label="Main">
-      <a href="#home" aria-current="location">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#journey">Journey</a>
+      <a href="#work">Work</a><a href="#lab">Motion Lab</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#diary">Diary</a>
     </nav>
     <a class="talk pill" href="#contact">Let's talk</a>
     <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
@@ -27,10 +29,11 @@
   <main>
     <section id="home" aria-label="Introduction">
       <div class="scenery" aria-hidden="true"></div>
+      <canvas id="orbits" aria-hidden="true"></canvas>
       <div class="hero-copy">
         <div class="label hero-label"><span class="role"></span><b>/</b><span class="field"></span></div>
         <h1><span class="first"></span> <em class="last"></em></h1>
-        <div class="actions"><a class="pill filled" href="#work">Explore my work</a><a class="pill" href="#contact">Get in touch</a></div>
+        <div class="actions"><a class="pill filled" href="#work">Explore my work</a><a class="pill lab-link" href="#lab"><i aria-hidden="true"></i>Motion Lab</a></div>
       </div>
       <div class="utilities">
         <button id="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
@@ -38,12 +41,27 @@
         <div class="film" role="group" aria-label="Change background photo"><span id="count" aria-live="polite"></span></div>
       </div>
     </section>
+    <div class="ribbon" aria-hidden="true"><div></div></div>
     <section id="work" class="section">
       <div class="section-top reveal"><div><div class="label">Concept projects</div><h2>Selected <em>work</em></h2></div>
         <div class="switch"><button aria-pressed="true" id="gallery">Gallery</button><button aria-pressed="false" id="list">List</button></div>
       </div>
       <div id="projects"></div>
       <div class="pager" aria-label="Gallery navigation"><div class="track"><i></i></div><button id="prev">Previous</button><button id="next">Next</button></div>
+    </section>
+    <section id="lab" class="section">
+      <div class="lab-copy reveal">
+        <div class="label">Interactive 3D</div>
+        <h2>Motion <em>Lab</em></h2>
+        <p id="study" aria-live="polite">A chrome loop folds over itself in a trefoil knot.</p>
+        <div class="forms" role="group" aria-label="Choose a sculpture">
+          <button aria-pressed="true">Knot</button><button aria-pressed="false">Bloom</button><button aria-pressed="false">Orbit</button>
+        </div>
+      </div>
+      <div class="stage">
+        <canvas id="sculpture" tabindex="0" aria-label="Interactive sculpture. Drag or use the arrow keys to rotate."></canvas>
+        <div class="lab-controls"><span>Drag to rotate</span><button id="spin">Pause rotation</button></div>
+      </div>
     </section>
     <section id="about" class="section light">
       <div class="prints"><img class="portrait" alt="" loading="lazy"><img class="landscape" alt="" loading="lazy"></div>
@@ -67,6 +85,18 @@
       <div class="reveal"><div class="label">Education & experience</div><h2>My <em>journey</em></h2></div>
       <div class="timeline"></div>
     </section>
+    <section id="diary" class="section" aria-label="Photographic studies">
+      <div class="diary-heading reveal">
+        <div class="label">Photography studies</div>
+        <h2>Visual <em>diary</em></h2>
+      </div>
+      <div class="carousel" aria-label="Drag or select a photograph"></div>
+      <div class="diary-controls">
+        <button class="back-photo">Previous</button>
+        <div aria-live="polite"><strong id="photo-title"></strong><small id="photo-theme"></small></div>
+        <button class="next-photo">Next</button>
+      </div>
+    </section>
     <section id="contact" class="section">
       <div class="reveal"><div class="label">Contact</div><h2>Let's make<br><em>something.</em></h2><div class="social"></div></div>
       <form>
@@ -79,11 +109,18 @@
     </section>
   </main>
   <footer><span>© <span class="fullname"></span></span><a href="#home">Back to top</a></footer>
-  <dialog aria-labelledby="title"><div class="case-body">
+  <dialog id="project-modal" aria-labelledby="title"><div class="case-body">
     <button class="close pill">Close</button>
     <div class="cover"></div>
     <article><div class="label">Concept project</div><h2 id="title"></h2><div id="details"></div><div class="case-links"></div><button id="another" class="pill">Next project</button></article>
   </div></dialog>
+  <dialog id="photo-viewer" aria-labelledby="photo-caption">
+    <button class="pill dismiss">Close</button>
+    <img alt="">
+    <div class="diary-controls">
+      <button class="back-photo">Previous</button><strong id="photo-caption"></strong><button class="next-photo">Next</button>
+    </div>
+  </dialog>
   <div class="cursor" aria-hidden="true">View</div>
 </body>
 </html>

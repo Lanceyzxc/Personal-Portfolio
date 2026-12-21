@@ -15,6 +15,14 @@ const profile = {
     ['assets/ridge.webp', 'A hiker beneath a mountain ridge'],
     ['assets/coast.webp', 'Waves breaking on the rocks']
   ],
+  // The diary uses generated photography studies. Select the center image to enlarge it.
+  diary: [
+    {title: 'In transit', theme: 'Motion blur', image: 'assets/transit.webp', alt: 'A still figure beside a passing red train'},
+    {title: 'After the crest', theme: 'Frozen motion', image: 'assets/coast.webp', alt: 'White spray above a black volcanic shore'},
+    {title: 'Bioluminescence', theme: 'Light and form', image: 'assets/tide.webp', alt: 'A luminous blue jellyfish in dark water'},
+    {title: 'Thin air', theme: 'Scale', image: 'assets/ridge.webp', alt: 'A solitary figure against a mountain range'},
+    {title: 'Alluvial', theme: 'Natural patterns', image: 'assets/delta.webp', alt: 'Braided glacial rivers flowing over volcanic sand'}
+  ],
   skills: [
     ['Frontend', 'HTML, CSS, JavaScript, React'],
     ['Backend & data', 'PHP, Node.js, MySQL'],

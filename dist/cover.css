@@ -29,7 +29,7 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
   min-height:570px;
   padding:var(--head) var(--edge) 90px;
   overflow:hidden;
-  background:#151515
+  background:#0a0a0a
 }
 .scenery {
   position:absolute;
@@ -58,6 +58,7 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
   z-index:-1;
   pointer-events:none;
   background:
+    linear-gradient(0deg,#0a0a0a,transparent 9%),
     linear-gradient(180deg,#080808b3 0%,#0a0a0a00 23%,#0a0a0a00 58%,#070707c7 100%),
     linear-gradient(100deg,#090909b8 0%,#10101070 36%,#1515151a 65%,#ededed0a 100%)
 }
@@ -149,7 +150,7 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
 }
 @media(max-width:1050px) {
   #home:after {
-    background:linear-gradient(180deg,#000a,transparent 24%,transparent 64%,#060606dc),
+    background:linear-gradient(180deg,#000a,transparent 24%,transparent 64%,#0a0a0a),
                linear-gradient(90deg,#080808ad,#0808085c 47%,transparent 80%)
   }
   .eyebrow,.eyebrow .field { gap:10px }
@@ -168,7 +169,7 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
   .scenery img:first-child { object-position:94% center }
   .scenery img:nth-child(2) { object-position:68% center }
   #home:after {
-    background:linear-gradient(180deg,#000b 0%,transparent 20%,transparent 35%,#10101042 47%,#090909c7 74%,#040404f0 100%)
+    background:linear-gradient(180deg,#000b 0%,transparent 20%,transparent 35%,#10101042 47%,#090909c7 74%,#0a0a0a 100%)
   }
   .hero-copy { max-width:100%; margin:0 }
   .eyebrow,.eyebrow .field { gap:9px; font-size:clamp(.7rem,2.65vw,.85rem); letter-spacing:.075em }

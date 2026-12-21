@@ -1,4 +1,11 @@
 /* Motion and gallery treatments */
+/* Independent scale keeps the scroll zoom separate from hover and photo changes. */
+@media(prefers-reduced-motion:no-preference) {
+  .scenery img,.art img,.slide img,#contact:before { scale:var(--photo-zoom,1) }
+  .scenery { translate:0 var(--drift,0%) }
+  .scenery img { transform-origin:68% 40% }
+  .computer { rotate:y var(--turn,0deg) }
+}
 @media(hover:hover) and (pointer:fine) {
   .prints img { transition:scale .55s cubic-bezier(.2,.75,.25,1),box-shadow .55s }
   .prints img:hover { scale:1.045; box-shadow:0 28px 64px #15160f45 }

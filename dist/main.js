@@ -311,8 +311,8 @@ if (animate()) {
       if (!entry.isIntersecting) continue
       observer.unobserve(entry.target)
       if (!animate()) continue
-      gsap.from(entry.target,{opacity:0,y:32,duration:.85,ease:'power3.out'})
-      if (entry.target.matches('.studio')) gsap.from('.display',{rotationX:-78,duration:1.35,ease:'power3.out'})
+      gsap.fromTo(entry.target,{opacity:.25,y:15},{opacity:1,y:0,duration:.65,ease:'power2.out',clearProps:'opacity,transform'})
+      if (entry.target.matches('.studio')) gsap.from('.display',{rotationX:-50,duration:1.1,ease:'power3.out'})
     }
   },{threshold:.1})
   $$('.reveal,.studio,.prints').forEach(el => observer.observe(el))

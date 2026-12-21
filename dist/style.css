@@ -145,7 +145,8 @@ summary:after{content:'+';position:absolute;top:24px;right:0;font-size:1.35rem}
 details[open] summary:after{content:'−'}
 summary small{display:block;letter-spacing:.05em;font-size:.85rem;color:#bfbfbf;margin:4px 0 12px}
 details p{padding-top:12px}
-#contact{background:linear-gradient(90deg,#070707aa,#080808bc),url(assets/coast.webp) center/cover}
+#contact{isolation:isolate}
+#contact:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#070707aa,#080808bc),url(assets/coast.webp) center/cover}
 #contact h2{font-size:clamp(4.5rem,9vw,11rem)}
 .social,.case-links{gap:20px;flex-wrap:wrap}
 .social a,.case-links a{text-decoration:underline;text-underline-offset:5px;overflow-wrap:anywhere}

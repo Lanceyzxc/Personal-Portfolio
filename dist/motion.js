@@ -161,24 +161,59 @@ function setupDiary() {
 }
 setupDiary()
 
-// Scroll moves the prints at different depths and nudges the laptop through a turn.
-function composeScroll() {
-  if (!animate()) return
-  const progress = el => {
-    const bounds = el.getBoundingClientRect()
-    return Math.max(-.5,Math.min(.5,(innerHeight-bounds.top)/(innerHeight+bounds.height)-.5))
-  }
-  const prints = progress($('.prints'))
-  const studio = progress($('.studio'))
-  const diary = progress($('.carousel'))
-  $('.portrait').style.transform = 'translateY('+prints*12+'%) rotateY('+prints*18+'deg)'
-  $('.landscape').style.transform = 'translateY('+(-prints*36)+'%) rotate('+(6+prints*26)+'deg)'
-  $('.computer').style.rotate = 'y '+studio*54+'deg'
-  $('.carousel').style.rotate = diary*5+'deg'
-  $('#contact h2').style.translate = '0 '+(-progress($('#contact'))*48)+'px'
+// Keep native scrolling. Only the images ease toward their scroll positions.
+function setupScrollMotion() {
+  if (!window.gsap || !window.ScrollTrigger) return
+  gsap.registerPlugin(ScrollTrigger)
+  const media = gsap.matchMedia()
+  media.add('(prefers-reduced-motion: no-preference)', () => {
+    function zoom(targets, trigger, amount, start='top bottom', end='bottom top') {
+      gsap.fromTo(targets,{'--photo-zoom':1},{
+        '--photo-zoom':() => 1 + (innerWidth <= 700 ? amount*.75 : amount),
+        ease:'none',
+        scrollTrigger:{trigger,start,end,scrub:.42,invalidateOnRefresh:true}
+      })
+    }
+
+    zoom('.scenery','#home',.08,'top top','bottom 15%')
+    gsap.fromTo('.scenery',{'--drift':'0%',opacity:1},{
+      '--drift':'10%',opacity:.5,ease:'power1.in',
+      scrollTrigger:{trigger:'#home',start:'top top',end:'bottom top',scrub:true}
+    })
+
+    for (const section of $$('.section')) {
+      gsap.fromTo(section,{opacity:.48},{
+        opacity:1,ease:'power1.out',
+        scrollTrigger:{trigger:section,start:'top bottom',end:'top 75%',scrub:.26}
+      })
+    }
+    for (const art of $$('.art')) {
+      zoom(art.querySelector('img'),art,.07)
+    }
+    zoom('.slide img','.carousel',.06)
+    zoom('#contact','#contact',.055,'top bottom','bottom bottom')
+
+    // Move the two prints slightly apart as they pass through the viewport.
+    const prints = gsap.timeline({
+      scrollTrigger:{trigger:'.prints',start:'top bottom',end:'bottom top',scrub:.45},
+      defaults:{ease:'none'}
+    })
+    prints.fromTo('.portrait',{yPercent:-2,scale:1},{yPercent:2,scale:1.055},0)
+    prints.fromTo('.landscape',{yPercent:6,scale:1},{yPercent:-6,scale:1.04},0)
+    gsap.fromTo('.computer',{'--turn':'-12deg'},{
+      '--turn':'12deg',ease:'none',
+      scrollTrigger:{trigger:'.studio',start:'top bottom',end:'bottom top',scrub:.5}
+    })
+
+    // Switching gallery layouts and expanding the timeline change section positions.
+    const refresh = gsap.delayedCall(.12,() => ScrollTrigger.refresh()).pause()
+    const resize = new ResizeObserver(() => refresh.restart(true))
+    resize.observe($('#projects'))
+    resize.observe($('.timeline'))
+    return () => resize.disconnect()
+  })
 }
-addEventListener('scroll',composeScroll,{passive:true})
-composeScroll()
+setupScrollMotion()
 
 // Load the 3D engine as the visitor approaches the lab.
 const preloadLab = new IntersectionObserver(([entry]) => {

@@ -24,27 +24,51 @@ function frameLoop(element, render) {
 function setupCover() {
   const title = $('#home h1')
   title.setAttribute('aria-label',nameText)
-  const first = make('span','given',profile.firstName)
-  const last = make('em','surname',profile.lastName)
-  title.append(first,' ',last)
+  const lines = [profile.firstName, profile.lastName].filter(Boolean).map(name => {
+    const line = make('span','name-line')
+    line.append(make('span','name-word',name))
+    if (title.childElementCount) title.append(' ')
+    title.append(line)
+    return line
+  })
   const scene = $('.scenery')
   if (animate() && scrollY < 30 && (!location.hash || location.hash === '#home')) {
-    gsap.from('.eyebrow,.given,.surname,.actions,.caption-row',{
-      y:22,opacity:0,stagger:.08,duration:.8,ease:'power3.out',clearProps:'transform,opacity'
+    // Reveal each word through a stationary mask, then release the clipping.
+    gsap.timeline({defaults:{ease:'power3.out'}})
+      .from('.eyebrow',{y:10,opacity:0,duration:.65,clearProps:'transform,opacity'})
+      .set(lines,{overflow:'hidden'},0)
+      .from(title.querySelectorAll('.name-word'),{
+        yPercent:105,rotationX:-24,transformOrigin:'left bottom',
+        stagger:.15,duration:1.08,clearProps:'transform,transformOrigin'
+      },.06)
+      .set(lines,{clearProps:'overflow'})
+      .from('.actions,.caption-row',{
+        y:14,opacity:0,duration:.75,stagger:.1,clearProps:'transform,opacity'
+      },.46)
+  }
+  title.onpointermove = event => {
+    if (!finePointer.matches || !animate() || event.pointerType === 'touch') return
+    const box = title.getBoundingClientRect()
+    const x = (event.clientX-box.left)/box.width-.5
+    const y = (event.clientY-box.top)/box.height-.5
+    gsap.to(title,{
+      rotationY:x*7,rotationX:-y*7,transformPerspective:1100,
+      duration:.55,ease:'power2.out',overwrite:'auto'
     })
   }
-  const copy = $('.hero-copy')
+  title.onpointerleave = () => {
+    if (!animate()) return
+    gsap.to(title,{rotationX:0,rotationY:0,duration:.7,ease:'power3.out',overwrite:'auto',clearProps:'transform'})
+  }
   $('#home').onpointermove = event => {
     if (!finePointer.matches || !animate() || event.pointerType === 'touch') return
     const x = event.clientX/innerWidth-.5
     const y = event.clientY/innerHeight-.5
     gsap.to(scene,{xPercent:-x*1.8,yPercent:-y*1.8,duration:.9,overwrite:'auto'})
-    gsap.to(copy,{x:x*14,y:y*8,rotationY:x*5,transformPerspective:1100,duration:.8,overwrite:true})
   }
   $('#home').onpointerleave = () => {
     if (!animate()) return
     gsap.to(scene,{xPercent:0,yPercent:0,duration:1,overwrite:'auto'})
-    gsap.to(copy,{x:0,y:0,rotationY:0,duration:.9,overwrite:true})
   }
 }
 setupCover()

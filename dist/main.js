@@ -70,21 +70,19 @@ addEventListener('resize', updateScroll)
 updateScroll()
 
 const scenery = $('.scenery')
-const slideshowToggle = $('.slideshow-toggle')
 const slideDelay = 6000
 const fadeTime = 1400
 const shots = []
 const thumbs = []
 let currentFrame = -1
 let slideTimer
-let paused = false
 let heroVisible = false
 scenery.style.setProperty('--zoom-time', (slideDelay + fadeTime) + 'ms')
 
 function scheduleSlide() {
   clearTimeout(slideTimer)
   const playing = shots.length > 1 && heroVisible && !document.hidden &&
-    !paused && !reduced.matches && !document.body.classList.contains('open') && !$('dialog[open]')
+    !reduced.matches && !document.body.classList.contains('open') && !$('dialog[open]')
   scenery.classList.toggle('playing', playing)
   if (playing) {
     slideTimer = setTimeout(() => showFrame((currentFrame + 1) % shots.length, true), slideDelay)
@@ -120,13 +118,6 @@ profile.frames.forEach(([src, alt], index) => {
   $('.film').append(thumb)
   thumbs.push(thumb)
 })
-slideshowToggle.hidden = shots.length < 2
-slideshowToggle.onclick = () => {
-  paused = !paused
-  slideshowToggle.classList.toggle('paused', paused)
-  slideshowToggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow')
-  scheduleSlide()
-}
 new IntersectionObserver(([entry]) => {
   heroVisible = entry.isIntersecting
   scheduleSlide()

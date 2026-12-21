@@ -1,4 +1,4 @@
-// Render the lab only while it is visible.
+// Schedule animation only while its section is in view.
 function frameLoop(element, render) {
   let visible = false
   let frame = 0
@@ -20,6 +20,121 @@ function frameLoop(element, render) {
   new ResizeObserver(invalidate).observe(element)
   return invalidate
 }
+
+function setupCover() {
+  const home = $('#home')
+  const scene = $('.scenery')
+  const copy = $('.hero-copy')
+  const title = $('h1.fullname')
+  const lens = $('.loupe')
+  const magnified = $('.loupe img')
+  const enlarge = 1.32
+  const words = nameText.trim().split(/\s+/)
+  title.setAttribute('aria-label',nameText)
+  title.replaceChildren()
+  for (const word of words) {
+    if (title.children.length) title.append(' ')
+    const group = make('span','word')
+    group.setAttribute('aria-hidden','true')
+    for (const char of word) group.append(make('span','letter',char))
+    title.append(group)
+  }
+  const letters = $$('.letter')
+  if (animate() && scrollY < 30 && (!location.hash || location.hash === '#home')) {
+    gsap.from(letters, {
+      opacity:0, yPercent:56, rotationX:-68, transformOrigin:'50% 90%',
+      stagger:.043, duration:.82, ease:'power3.out', clearProps:'transform,opacity'
+    })
+    gsap.from('.hero-label,.view-work,.utilities',{
+      opacity:0, y:16, duration:.68, delay:.38, stagger:.1, ease:'power2.out',clearProps:'transform,opacity'
+    })
+  }
+  function waveTitle(event) {
+    if (!animate() || gsap.isTweening(letters)) return
+    const bounds = title.getBoundingClientRect()
+    const from = event.clientX < bounds.left + bounds.width/2 ? 'start' : 'end'
+    gsap.to(letters, {
+      yPercent:-11, rotationX:25, rotationY:-12, color:'#e5d4b8', duration:.27,
+      stagger:{each:.042, from, repeat:1, yoyo:true}, ease:'sine.inOut',
+      onComplete:() => gsap.set(letters,{clearProps:'color,transform'})
+    })
+  }
+  title.addEventListener('pointerenter',waveTitle)
+
+  const pointer = {x:0,y:0}
+  const camera = {x:0,y:0}
+  let time = 0
+  let lensX = 0, lensY = 0
+  let tracking = false
+  let width, height, radius
+  function measure() {
+    width = home.clientWidth
+    height = home.clientHeight
+    radius = lens.offsetWidth/2
+    magnified.style.width = width + 'px'
+    magnified.style.height = height + 'px'
+  }
+  new ResizeObserver(measure).observe(home)
+  measure()
+  function hideLens() {
+    tracking = false
+    lens.classList.remove('visible')
+  }
+  function reset() {
+    hideLens()
+    pointer.x = pointer.y = 0
+  }
+  home.addEventListener('pointermove',event => {
+    if (event.pointerType === 'touch' || !finePointer.matches || reduced.matches) return
+    const rect = home.getBoundingClientRect()
+    const x = event.clientX - rect.left
+    const y = event.clientY - rect.top
+    pointer.x = x / width - .5
+    pointer.y = y / height - .5
+    if (!radius || x < width*.51 || y < 90 || y > height-90 || event.target.closest('.hero-copy,.utilities')) {
+      hideLens()
+      return
+    }
+    if (!tracking) {
+      lensX = x
+      lensY = y
+    }
+    tracking = true
+    lens.classList.add('visible')
+  })
+  home.addEventListener('pointerleave',reset)
+  window.addEventListener('blur',reset)
+  window.addEventListener('scroll',reset,{passive:true})
+  finePointer.addEventListener('change',reset)
+  frameLoop(home,dt => {
+    if (reduced.matches) {
+      reset()
+      scene.style.transform = copy.style.transform = ''
+      return false
+    }
+    time += dt
+    const ease = 1-Math.exp(-dt*5)
+    camera.x += (pointer.x-camera.x)*ease
+    camera.y += (pointer.y-camera.y)*ease
+    const zoom = 1.045 + .015*Math.sin(time*.43)
+    const dx = -camera.x * Math.min(width*.026,34)
+    const dy = -camera.y * Math.min(height*.025,22)
+    scene.style.transform = 'translate3d('+dx+'px,'+dy+'px,0) scale('+zoom+')'
+    copy.style.transform = 'perspective(1000px) translate3d('+camera.x*18+'px,'+camera.y*12+'px,0) rotateX('+(-camera.y*5)+'deg) rotateY('+camera.x*8+'deg)'
+    if (tracking) {
+      const follow = 1-Math.exp(-dt*17)
+      lensX += ((pointer.x+.5)*width-lensX)*follow
+      lensY += ((pointer.y+.5)*height-lensY)*follow
+      lens.style.translate = (lensX-radius)+'px '+(lensY-radius)+'px'
+      // Match the full-size image box so the focus point stays aligned at every crop.
+      const left = radius + (width/2 + dx - lensX)*enlarge - width/2
+      const top = radius + (height/2 + dy - lensY)*enlarge - height/2
+      magnified.style.transform = 'translate3d('+left+'px,'+top+'px,0) scale('+zoom*enlarge+')'
+    }
+    return true
+  })
+}
+setupCover()
 
 function setupDiary() {
   const items = profile.diary

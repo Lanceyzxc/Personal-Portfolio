@@ -69,22 +69,32 @@ addEventListener('scroll', updateScroll, {passive:true})
 addEventListener('resize', updateScroll)
 updateScroll()
 
-// The three exposures share a camera position during each crossfade.
+// The outgoing photograph stays visible beneath the next reveal.
 let currentFrame = 0
 const shots = []
 const thumbs = []
 function showFrame(index) {
   const previous = shots[currentFrame]
+  const forward = index > currentFrame
   currentFrame = index
   const selected = shots[index]
+  if (animate()) gsap.killTweensOf(shots)
+  shots.forEach(shot => {
+    shot.style.zIndex = shot === selected ? 1 : 0
+    shot.style.opacity = shot === selected ? 1 : 0
+    shot.style.clipPath = 'none'
+  })
+  $('.loupe img').src = selected.src
   if (animate() && previous !== selected) {
-    gsap.killTweensOf(shots)
-    gsap.set(shots, {opacity:0,scale:1})
-    gsap.set(previous,{opacity:1})
-    gsap.to(previous,{opacity:0,duration:.85})
-    gsap.fromTo(selected,{scale:1.035},{opacity:1,scale:1,duration:1.2,ease:'power3.out'})
-  } else {
-    shots.forEach((shot,i) => shot.style.opacity = i === index ? 1 : 0)
+    previous.style.opacity = 1
+    const start = forward ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)'
+    gsap.fromTo(selected, {clipPath:start}, {
+      clipPath:'inset(0% 0% 0% 0%)', duration:.83, ease:'power3.inOut',
+      onComplete:() => {
+        previous.style.opacity = 0
+        selected.style.clipPath = 'none'
+      }
+    })
   }
   thumbs.forEach((el,i) => el.setAttribute('aria-pressed',String(index === i)))
 }
@@ -96,6 +106,9 @@ profile.frames.forEach(([src, alt], index) => {
   const thumb = make('button')
   thumb.setAttribute('aria-label',alt)
   thumb.textContent = String(index + 1).padStart(2,'0')
+  const preview = make('span','frame-preview')
+  preview.append(photo(src))
+  thumb.append(preview)
   thumb.onclick = () => showFrame(index)
   $('.film').append(thumb)
   thumbs.push(thumb)
@@ -296,9 +309,6 @@ form.onsubmit = event => {
 }
 
 if (animate()) {
-  if (scrollY < 30 && !location.hash) {
-    gsap.from('.hero-copy',{opacity:0,y:10,duration:.7,ease:'power2.out'})
-  }
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue
@@ -319,7 +329,7 @@ if (animate()) {
         gsap.to('.computer',{rotationY:-38+x*56,rotationX:-13-y*14,duration:.85,overwrite:'auto'})
       }
     })
-    for (const button of $$('.pill')) {
+    for (const button of $$('.pill,.view-work')) {
       button.onpointermove = event => {
         if (!animate()) return
         const rect = button.getBoundingClientRect()

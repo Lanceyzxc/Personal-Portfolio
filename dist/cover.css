@@ -107,18 +107,10 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
 .name-line {
   display:block;
   perspective:900px;
-  overflow-wrap:anywhere
+  white-space:nowrap
 }
-.name-word { display:block; width:fit-content; max-width:100% }
-.name-line:last-child .name-word:after {
-  content:'';
-  display:inline-block;
-  width:.14em;
-  height:.14em;
-  margin-left:.055em;
-  border-radius:50%;
-  background:currentColor
-}
+.name-word { display:block }
+.name-line:last-child .name-word:after { content:'.'; letter-spacing:0 }
 .actions { display:flex; align-items:center; gap:clamp(22px,2.5vw,46px) }
 .actions a { font-size:.96rem; font-weight:550; pointer-events:auto }
 .view-work {

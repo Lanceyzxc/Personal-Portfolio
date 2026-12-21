@@ -10,6 +10,7 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/instrument-serif-latin-400-italic.woff2">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="cover.css">
   <script src="profile.js" defer></script>
   <script src="assets/gsap.min.js" defer></script>
   <script src="main.js" defer></script>
@@ -22,6 +23,7 @@
     <div class="quick-links">
       <a href="#work">Work</a>
       <a href="#about">About</a>
+      <a href="#lab">Motion Lab</a>
       <a href="#contact">Contact</a>
     </div>
     <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
@@ -31,17 +33,25 @@
   </header>
   <main>
     <section id="home" aria-label="Introduction">
-      <div class="scenery" aria-hidden="true"></div>
-      <div class="loupe" aria-hidden="true"><img alt=""></div>
       <div class="hero-copy">
-        <h1 class="fullname"></h1>
-        <p class="hero-label"><span class="role"></span><span class="field"></span></p>
-        <a class="view-work" href="#work"><span>View work</span></a>
+        <div class="eyebrow"><span class="role"></span><span class="field"></span></div>
+        <h1></h1>
+        <div class="actions">
+          <a class="view-work" href="#work">View projects</a>
+          <a class="more" href="#about">About me</a>
+        </div>
       </div>
-      <div class="utilities">
-        <button id="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
-        <div class="film" role="group" aria-label="Change background photo"></div>
+      <div class="folio">
+        <div class="stack">
+          <button class="scenery" aria-label="Show next photograph"></button>
+          <span class="stamp" aria-hidden="true"></span>
+        </div>
+        <div class="caption-row">
+          <span class="frame-count" aria-live="polite"></span>
+          <div class="film" role="group" aria-label="Select photograph"></div>
+        </div>
       </div>
+      <button id="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span></button>
     </section>
     <section id="work" class="section">
       <div class="section-top reveal"><div><div class="label">Concept projects</div><h2>Selected <em>work</em></h2></div>

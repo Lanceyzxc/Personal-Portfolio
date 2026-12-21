@@ -1,50 +1,4 @@
 /* Motion and gallery treatments */
-.word { display:inline-block; perspective:550px; max-width:100%; overflow-wrap:anywhere }
-.letter { display:inline-block; transform-origin:50% 90% }
-.hero-copy { transform-style:preserve-3d }
-.scenery { will-change:transform }
-.loupe {
-  position:absolute;
-  left:0;
-  top:0;
-  width:clamp(145px,15vw,245px);
-  aspect-ratio:1;
-  border-radius:50%;
-  overflow:hidden;
-  pointer-events:none;
-  opacity:0;
-  scale:.35;
-  box-shadow:0 12px 44px #0006,0 0 0 1px #fff6;
-  transition:opacity .24s,scale .38s cubic-bezier(.25,.75,.25,1);
-}
-.loupe.visible { opacity:1; scale:1 }
-.loupe img { position:absolute; left:0; top:0; max-width:none }
-.loupe:after {
-  content:'';
-  position:absolute;
-  inset:0;
-  border-radius:inherit;
-  background:linear-gradient(135deg,#fff3,transparent 38%,transparent 82%,#fff2);
-  box-shadow:inset 2px 2px 2px #fffa,inset -2px -2px 4px #ffffff4a,inset 0 0 16px #0008;
-}
-.frame-preview {
-  display:block;
-  position:absolute;
-  bottom:calc(100% + 12px);
-  left:50%;
-  width:clamp(124px,12vw,190px);
-  aspect-ratio:1.5;
-  pointer-events:none;
-  padding:4px;
-  background:var(--paper);
-  box-shadow:0 12px 36px #0007;
-  opacity:0;
-  transform:perspective(520px) translate(-50%,18px) rotateX(-36deg) scale(.76);
-  transform-origin:center bottom;
-  transition:transform .42s cubic-bezier(.18,.84,.29,1.17),opacity .2s;
-}
-.frame-preview img { height:100% }
-.film button:last-child .frame-preview { left:25% }
 @media(hover:hover) and (pointer:fine) {
   .prints img { transition:scale .55s cubic-bezier(.2,.75,.25,1),box-shadow .55s }
   .prints img:hover { scale:1.045; box-shadow:0 28px 64px #15160f45 }
@@ -54,25 +8,12 @@
   .timeline summary:hover { padding-left:9px }
   #contact form { transition:background-color .4s }
   #contact form:is(:hover,:focus-within) { background-color:#101010d4 }
-  .film button:hover .frame-preview {
-    transform:perspective(520px) translate(-50%,0) rotateX(0) rotate(-3deg);
-    opacity:1;
-  }
-  .film button:hover:after { transform:scaleX(1) }
   .brand { transition:transform .5s,letter-spacing .5s }
   .brand:hover { transform:rotate(-6deg); letter-spacing:-.02em }
   body:not(.open) .menu:hover i:last-child { transform:scaleX(.62); transform-origin:right }
   #sound:hover .wave i { animation-name:wave; animation-duration:.5s; animation-iteration-count:infinite; animation-direction:alternate }
 }
-@media(max-width:700px), (max-aspect-ratio:4/5) {
-  .loupe { display:none }
-  .film button .frame-preview { left:auto; right:0; transform-origin:right bottom }
-  .film button:last-child .frame-preview { left:auto }
-  .film button:hover .frame-preview { transform:rotate(-2deg) }
-}
 @media(prefers-reduced-motion:reduce) {
-  .loupe { display:none }
-  .scenery { will-change:auto }
   .prints img:hover { scale:1 }
   #tools div:hover,.timeline summary:hover { padding-left:0 }
 }
@@ -102,7 +43,7 @@
   z-index:-1
 }
 #lab h2 { font-size:clamp(5rem,9.4vw,11rem); line-height:.86; margin:34px 0 }
-#lab h2 em { display:block; color:var(--acid) }
+#lab h2 em { display:block; color:var(--accent) }
 #study { max-width:30ch; color:#d0d2cb; min-height:4.8em }
 .forms,.lab-controls,.diary-controls { display:flex; align-items:center; gap:10px }
 .forms { margin-top:26px }
@@ -113,7 +54,7 @@
 #sculpture:active,.carousel.dragging,.carousel.dragging button { cursor:grabbing }
 .lab-controls { width:100%; justify-content:center; gap:26px; color:#c2c6b9; font-size:.9rem }
 .lab-controls button { color:var(--paper); border-bottom:1px solid #fff6; padding:6px 0 }
-.lab-controls button:hover { color:var(--acid) }
+.lab-controls button:hover { color:var(--accent) }
 .prints { perspective:1100px }
 .prints img { box-shadow:0 24px 55px #15160f28 }
 #diary { background:#ecece6; color:#141414; padding:clamp(72px,7vw,135px) 0; isolation:isolate }
@@ -157,7 +98,7 @@
 #photo-viewer img { height:100%; object-fit:contain }
 .dismiss { justify-self:end; height:42px }
 #contact h2 em { display:inline-block; transition:color .4s }
-#contact h2:hover em { color:var(--acid) }
+#contact h2:hover em { color:var(--accent) }
 @media(max-width:1050px) {
   #lab { padding-inline:6% 2% }
 }

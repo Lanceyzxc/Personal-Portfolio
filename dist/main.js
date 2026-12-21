@@ -122,52 +122,6 @@ $('#home').addEventListener('touchend', event => {
   }
 }, {passive:true})
 
-// Generate a quiet, slowly beating chord with a filtered ocean texture.
-let audio, master
-function buildAudio() {
-  audio = new AudioContext()
-  master = audio.createGain()
-  master.gain.value = 0
-  master.connect(audio.destination)
-  for (const hz of [110,164.81,220.3,277.18,329.36]) {
-    const oscillator = audio.createOscillator()
-    oscillator.frequency.value = hz
-    const level = audio.createGain()
-    level.gain.value = .033
-    oscillator.connect(level).connect(master)
-    oscillator.start()
-  }
-  const buffer = audio.createBuffer(1,audio.sampleRate * 6,audio.sampleRate)
-  const noise = buffer.getChannelData(0)
-  for (let i=0; i<noise.length; i++) noise[i] = Math.random() * 2 - 1
-  const source = audio.createBufferSource()
-  source.buffer = buffer
-  source.loop = true
-  const filter = audio.createBiquadFilter()
-  filter.frequency.value = 480
-  const volume = audio.createGain()
-  volume.gain.value = .28
-  const tide = audio.createOscillator()
-  tide.frequency.value = .104
-  const depth = audio.createGain()
-  depth.gain.value = .17
-  tide.connect(depth).connect(volume.gain)
-  source.connect(filter).connect(volume).connect(master)
-  tide.start()
-  source.start()
-}
-let sleepAudio
-$('#sound').onclick = async () => {
-  if (!audio) buildAudio()
-  clearTimeout(sleepAudio)
-  await audio.resume()
-  const enabled = $('#sound').getAttribute('aria-pressed') !== 'true'
-  master.gain.setTargetAtTime(enabled ? 1 : 0, audio.currentTime, .16)
-  if (!enabled) sleepAudio = setTimeout(() => audio.suspend(), 1000)
-  $('#sound').setAttribute('aria-pressed',String(enabled))
-  $('#sound span:last-child').textContent = enabled ? 'Sound on' : 'Sound off'
-}
-
 const gallery = $('#projects')
 const modal = $('#project-modal')
 const cursor = $('.cursor')

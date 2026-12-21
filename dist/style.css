@@ -17,7 +17,7 @@ h2{font-size:clamp(4.2rem,8vw,10rem);margin:24px 0 36px}
 p{font-size:clamp(1rem,1.3vw,1.3rem);line-height:1.6;max-width:55ch}
 .skip{position:fixed;top:-90px;left:10px;background:white;color:black;padding:12px;z-index:50}
 .skip:focus{top:10px}
-header,.brand,.quick-links,.pill,.label,.film,#sound,.wave,.section-top,.switch,.pager,footer,.case-links,.social{display:flex;align-items:center}
+header,.brand,.quick-links,.pill,.label,.film,.section-top,.switch,.pager,footer,.case-links,.social{display:flex;align-items:center}
 header {
   position:fixed;
   inset:0 0 auto;
@@ -76,14 +76,6 @@ nav a:hover,nav a[aria-current]{font-style:italic;color:#ded4bd}
 .filled:hover{background:#dddcd4;border-color:#dddcd4}
 .label{font:500 .8rem/1.4 DM,sans-serif;letter-spacing:.14em;text-transform:uppercase;gap:14px}
 .label:before{content:'';width:30px;height:1px;background:currentColor}
-#sound{height:44px;gap:10px;font-size:.875rem;color:#e7e7e2}
-.wave{gap:2px;height:22px}
-.wave i{width:1.5px;height:6px;background:currentColor}
-.wave i:nth-child(2){height:12px;animation-delay:-.4s}
-.wave i:nth-child(3){height:9px;animation-delay:-.7s}
-.wave i:nth-child(4){height:15px;animation-delay:-.2s}
-#sound[aria-pressed=true] i{animation-name:wave;animation-duration:.6s;animation-iteration-count:infinite;animation-direction:alternate}
-@keyframes wave{to{transform:scaleY(.3)}}
 .section{padding:clamp(80px,9vw,180px) var(--gutter);position:relative;overflow:hidden}
 .section-top,.pager,footer{justify-content:space-between}
 .switch{border:1px solid var(--line);border-radius:50px;padding:4px}

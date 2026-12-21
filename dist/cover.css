@@ -120,9 +120,8 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
 .more { position:relative; line-height:2 }
 .more:after { content:''; position:absolute; inset:auto 0 0; height:1px; background:currentColor; transition:transform .35s ease }
 .more:hover:after { transform:scaleX(.55) }
-.caption-row,#sound { position:absolute; bottom:4.5%; height:clamp(44px,4.2vw,70px) }
+.caption-row { position:absolute; bottom:4.5%; height:clamp(44px,4.2vw,70px) }
 .caption-row { display:flex; right:var(--edge); align-items:center; gap:22px }
-#sound { left:var(--edge) }
 .frame-count { white-space:pre; font-size:.84rem; font-variant-numeric:tabular-nums; letter-spacing:.03em }
 .film { gap:8px; perspective:700px }
 .film button {
@@ -176,7 +175,7 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
   #home h1 { font-size:min(17.5vw,13.5svh); margin:12px 0 26px }
   .actions { gap:23px }
   .quick-links { gap:20px }
-  .caption-row,#sound { bottom:3.3%; height:44px }
+  .caption-row { bottom:3.3%; height:44px }
   .film { gap:5px }
   .film button { width:clamp(48px,13.5vw,72px); height:42px }
   #photo-caption { font-size:1.3rem }

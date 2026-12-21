@@ -18,7 +18,6 @@
   .brand { transition:transform .5s,letter-spacing .5s }
   .brand:hover { transform:rotate(-6deg); letter-spacing:-.02em }
   body:not(.open) .menu:hover i:last-child { transform:scaleX(.62); transform-origin:right }
-  #sound:hover .wave i { animation-name:wave; animation-duration:.5s; animation-iteration-count:infinite; animation-direction:alternate }
 }
 @media(prefers-reduced-motion:reduce) {
   .prints img:hover { scale:1 }

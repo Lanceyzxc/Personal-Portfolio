@@ -81,7 +81,7 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
     linear-gradient(180deg,#080808b3 0%,#0a0a0a00 23%,#0a0a0a00 58%,#070707c7 100%),
     linear-gradient(100deg,#090909b8 0%,#10101070 36%,#1515151a 65%,#ededed0a 100%)
 }
-.hero-copy { width:fit-content; max-width:64%; margin-top:5svh; pointer-events:none }
+.hero-copy { width:62%; margin-top:6svh; pointer-events:none }
 .eyebrow,.frame-count {
   display:flex;
   align-items:center;
@@ -95,22 +95,25 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
 .eyebrow .field { display:flex; align-items:center; gap:14px }
 .eyebrow .field:before { content:'/'; color:#c1c1c1 }
 #home h1 {
-  width:fit-content;
-  max-width:100%;
-  margin:clamp(18px,3svh,40px) 0 clamp(30px,5.5svh,68px) -.048em;
-  font:610 min(12.8vw,18.5svh,232px)/.88 DM,sans-serif;
-  letter-spacing:-.063em;
+  width:max-content;
+  margin:clamp(14px,2.2svh,32px) 0 clamp(40px,6svh,80px) -.025em;
+  font:400 min(14.4vw,22.5svh,260px)/1 Instrument,serif;
+  letter-spacing:-.014em;
+  word-spacing:.04em;
+  white-space:nowrap;
   color:var(--paper);
   pointer-events:auto;
   text-shadow:0 4px 35px #0002
 }
-.name-line {
-  display:block;
-  perspective:900px;
-  white-space:nowrap
+.name-word { display:inline-block; position:relative; perspective:850px }
+.name-letter { display:inline-block; transform-origin:50% 90% }
+.signature-stroke {
+  position:absolute;
+  width:100%;
+  left:1%;
+  bottom:-.095em;
+  pointer-events:none
 }
-.name-word { display:block }
-.name-line:last-child .name-word:after { content:'.'; letter-spacing:0 }
 .actions { display:flex; align-items:center; gap:clamp(22px,2.5vw,46px) }
 .actions a { font-size:.96rem; font-weight:550; pointer-events:auto }
 .view-work {
@@ -192,9 +195,9 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
   #home:after {
     background:linear-gradient(180deg,#000b 0%,transparent 20%,transparent 35%,#10101042 47%,#090909c7 74%,#0a0a0a 100%)
   }
-  .hero-copy { max-width:100%; margin:0 }
+  .hero-copy { width:100%; margin:0 }
   .eyebrow,.eyebrow .field { gap:9px; font-size:clamp(.7rem,2.65vw,.85rem); letter-spacing:.075em }
-  #home h1 { font-size:min(24vw,12svh); margin:16px 0 28px -.048em }
+  #home h1 { font-size:min(24vw,16svh); margin:12px 0 36px -.025em }
   .actions { gap:23px }
   .quick-links { gap:20px }
   .caption-row { bottom:3.3%; height:44px }
@@ -207,5 +210,5 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
   .actions { gap:16px }
 }
 @media(prefers-reduced-motion:reduce) {
-  .scenery,.hero-copy,.film button:hover { transform:none!important }
+  .scenery,#home h1,.film button:hover { transform:none!important }
 }

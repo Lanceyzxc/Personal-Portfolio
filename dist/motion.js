@@ -24,27 +24,45 @@ function frameLoop(element, render) {
 function setupCover() {
   const title = $('#home h1')
   title.setAttribute('aria-label',nameText)
-  const lines = [profile.firstName, profile.lastName].filter(Boolean).map(name => {
-    const line = make('span','name-line')
-    line.append(make('span','name-word',name))
+  const stroke = title.querySelector('.signature-stroke')
+  title.replaceChildren()
+  for (const name of [profile.firstName, profile.lastName].filter(Boolean)) {
+    const word = make('span','name-word')
+    for (const char of name) word.append(make('span','name-letter',char === ' ' ? '\u00a0' : char))
     if (title.childElementCount) title.append(' ')
-    title.append(line)
-    return line
-  })
+    title.append(word)
+  }
+  title.lastElementChild.append(stroke)
+  const copy = $('.hero-copy')
+  function fitTitle() {
+    title.style.removeProperty('font-size')
+    const available = copy.clientWidth * .985
+    if (title.offsetWidth > available) {
+      title.style.fontSize = parseFloat(getComputedStyle(title).fontSize) * available / title.offsetWidth + 'px'
+    }
+  }
+  fitTitle()
+  document.fonts.ready.then(fitTitle)
+  addEventListener('resize',fitTitle)
+
   const scene = $('.scenery')
+  const strokeStart = {clipPath:'inset(0% 100% 0% 0%)'}
+  const strokeEnd = {clipPath:'inset(0% 0% 0% 0%)',duration:.85,ease:'power2.inOut',clearProps:'clipPath'}
   if (animate() && scrollY < 30 && (!location.hash || location.hash === '#home')) {
-    // Reveal each word through a stationary mask, then release the clipping.
     gsap.timeline({defaults:{ease:'power3.out'}})
       .from('.eyebrow',{y:10,opacity:0,duration:.65,clearProps:'transform,opacity'})
-      .set(lines,{overflow:'hidden'},0)
-      .from(title.querySelectorAll('.name-word'),{
-        yPercent:105,rotationX:-24,transformOrigin:'left bottom',
-        stagger:.15,duration:1.08,clearProps:'transform,transformOrigin'
+      .from(title.querySelectorAll('.name-letter'),{
+        yPercent:34,rotationX:-50,rotationZ:5,opacity:0,
+        stagger:{amount:.44},duration:.95,clearProps:'transform,opacity'
       },.06)
-      .set(lines,{clearProps:'overflow'})
+      .fromTo(stroke,strokeStart,strokeEnd,.67)
       .from('.actions,.caption-row',{
         y:14,opacity:0,duration:.75,stagger:.1,clearProps:'transform,opacity'
       },.46)
+  }
+  title.onpointerenter = event => {
+    if (!finePointer.matches || !animate() || event.pointerType === 'touch' || gsap.isTweening(stroke)) return
+    gsap.fromTo(stroke,strokeStart,strokeEnd)
   }
   title.onpointermove = event => {
     if (!finePointer.matches || !animate() || event.pointerType === 'touch') return

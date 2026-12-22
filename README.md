@@ -1,6 +1,6 @@
-# Creative Developer Portfolio
+# Personal Portfolio
 
-A responsive portfolio site for a web developer and BS Information Systems student.
+A responsive portfolio for a web developer and BS Information Systems student.
 
 ## Preview locally
 

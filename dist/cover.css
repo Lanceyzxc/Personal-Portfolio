@@ -120,30 +120,40 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  height:51px;
-  padding:0 28px;
-  background:var(--paper);
-  border:1px solid var(--paper);
-  border-radius:36px;
-  color:#171717;
-  position:relative;
-  isolation:isolate;
-  overflow:hidden
+  gap:12px;
+  min-height:54px;
+  padding:0 25px;
+  white-space:nowrap;
+  border:1px solid #fff;
+  border-radius:13px;
+  background:#fafafa;
+  color:#121212;
+  box-shadow:0 2px 0 #c1c1c1,0 5px 14px #0003;
+  transition:background-color .25s,box-shadow .25s
 }
-.view-work:after {
-  content:'';
-  position:absolute;
-  inset:0;
-  background:#191919;
-  border-radius:50%;
-  scale:1.2 1.8;
-  translate:0 150%;
-  transition:translate .5s cubic-bezier(.2,.6,.25,1);
-  z-index:-1
+.actions .view-work { font-weight:650; letter-spacing:-.015em }
+.project-icon {
+  width:16px;
+  height:16px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  grid-template-rows:repeat(2,1fr);
+  gap:2px
 }
-.view-work:is(:hover,:focus-visible) { color:white }
-.view-work:is(:hover,:focus-visible):after { translate:0 0 }
-.more { position:relative; line-height:2 }
+.project-icon i { background:currentColor; border-radius:1.6px }
+.view-work:focus-visible { outline:2px solid white; outline-offset:5px }
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+  .project-icon { transition:transform .5s cubic-bezier(.25,.85,.3,1) }
+  .project-icon i { transition:transform .45s cubic-bezier(.25,.85,.3,1) }
+  .view-work:is(:hover,:focus-visible) .project-icon { transform:rotate(90deg) }
+  .view-work:is(:hover,:focus-visible) .project-icon i:nth-child(1) { transform:translate(-1px,-1px) }
+  .view-work:is(:hover,:focus-visible) .project-icon i:nth-child(2) { transform:translate(1px,-1px) }
+  .view-work:is(:hover,:focus-visible) .project-icon i:nth-child(3) { transform:translate(-1px,1px) }
+  .view-work:is(:hover,:focus-visible) .project-icon i:nth-child(4) { transform:translate(1px,1px) }
+}
+.view-work:hover { background:#fff; box-shadow:0 2px 0 #d0d0d0,0 8px 20px #0004 }
+.view-work:active { background:#e4e4e4; box-shadow:inset 0 2px 4px #0002 }
+.more { position:relative; line-height:2; white-space:nowrap }
 .more:after { content:''; position:absolute; inset:auto 0 0; height:1px; background:currentColor; transition:transform .35s ease }
 .more:hover:after { transform:scaleX(.55) }
 .caption-row { position:absolute; bottom:4.5%; height:clamp(44px,4.2vw,70px) }
@@ -182,7 +192,7 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
 @media(max-width:850px) {
   .quick-links a[href="#lab"] { display:none }
   .actions a { font-size:.91rem }
-  .view-work { padding-inline:23px; height:46px }
+  .view-work { min-height:49px; padding:0 19px; gap:10px; border-radius:11px }
   .frame-count { display:none }
 }
 @media(max-width:700px), (max-aspect-ratio:4/5) {
@@ -207,7 +217,12 @@ nav a:hover,nav a[aria-current] { color:#d3d3d3 }
 }
 @media(max-width:360px) {
   .eyebrow,.eyebrow .field { letter-spacing:.025em; gap:6px }
-  .actions { gap:16px }
+  .actions { flex-wrap:wrap; gap:14px }
+  .view-work { padding:0 14px; gap:9px }
+}
+@media(max-width:320px) {
+  .actions a { font-size:.875rem }
+  .view-work { padding:0 12px }
 }
 @media(prefers-reduced-motion:reduce) {
   .scenery,#home h1,.film button:hover { transform:none!important }
